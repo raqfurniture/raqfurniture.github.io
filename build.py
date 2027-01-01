@@ -78,9 +78,10 @@ WA_TEXT_VISIT = "السلام عليكم، عايز أعرف مواعيد زيا
 # السوشيال: الهاندل الأساسي @raqfurniture، والبدائل محفوظة هنا لو اتغيّر.
 # الصفحات لسه مش موجودة — الروابط بتشتغل أوتوماتيك أول ما الصفحة تتعمل.
 SOCIAL = [
-    {"key": "facebook", "label": "فيسبوك", "handle": "raqfurniture",
-     "url": "https://www.facebook.com/raqfurniture",
-     "fallbacks": ["raq.furniture", "raqfurniture.eg"]},
+    # صفحة الفيسبوك الحقيقية — اتظبطت على اللينك اللي المعرض بعته
+    {"key": "facebook", "label": "فيسبوك", "handle": "raqfurniture1",
+     "url": "https://www.facebook.com/raqfurniture1",
+     "fallbacks": ["raqfurniture", "raq.furniture"]},
     {"key": "instagram", "label": "إنستجرام", "handle": "raqfurniture",
      "url": "https://www.instagram.com/raqfurniture/",
      "fallbacks": ["raq.furniture", "raqfurniture.eg"]},
