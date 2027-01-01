@@ -1,0 +1,59 @@
+name: بناء ونشر الموقع
+
+# بيبني الصفحات من data/products.json وبعدين ينشرها على GitHub Pages.
+# ⚠️ قبل أول تشغيل: شوف README — قسم «النشر على GitHub Pages».
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: بناء الصفحات (build.py)
+        # وضع النشر: بيكتب في _site/ بنفسه، وبيمنع أي صورة تجربة،
+        # وبيفحص المخرجات ويوقف الشغل لو لقى صورة مش بتاعة المعرض.
+        run: python3 build.py --publish
+
+      - name: تجهيز مجلد النشر
+        run: |
+          ls -la _site | head -30
+          echo "— تأكيد: مفيش صور قطع في نسخة النشر —"
+          find _site/assets/images -name '*.jpg' -not -path '*/brand/*' -print
+
+      - name: تجهيز Pages
+        uses: actions/configure-pages@v5
+
+      - name: رفع الملفات
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: النشر
+        id: deployment
+        uses: actions/deploy-pages@v4
