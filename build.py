@@ -1801,7 +1801,7 @@ def build_contact():
         <span class="rule"></span>
       </div>
       {render_social("cards")}
-      <p class="social-note">صفحات السوشيال لسه بتتجهّز — اللينكات دي هتشتغل أول ما الصفحات تتنشر.</p>
+      <p class="social-note">صفحة فيسبوك شغالة — تابعنا عليها. إنستجرام وتيك توك لسه بيتجهّزوا، واللينكات هتشتغل أول ما صفحاتهم تتنشر.</p>
     </section>
 
     <section class="section section--tight">
