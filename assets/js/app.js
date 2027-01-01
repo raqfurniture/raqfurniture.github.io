@@ -281,7 +281,15 @@
         return;
       }
       var msg = form.getAttribute("data-msg") || "";
-      msg += ". المقاس المطلوب: " + size + " سم";
+      var sizeLine = "المقاس المطلوب: " + size + " سم";
+      var lines = msg.split("\n");
+      if (lines.length > 1 && /^https?:\/\//.test(lines[lines.length - 1])) {
+        // لينك القطعة لازم يفضل آخر سطر لوحده، وإلا الواتساب بيقراه غلط
+        var itemUrl = lines.pop();
+        msg = lines.join("\n") + "\n" + sizeLine + "\n" + itemUrl;
+      } else {
+        msg += ". " + sizeLine;
+      }
       var num = form.getAttribute("data-wa-number") || "";
       window.location.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
     });
