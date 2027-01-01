@@ -77,7 +77,7 @@
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
       var label = b.querySelector("[data-fav-label]");
-      if (label) label.textContent = on ? "في المفضلة" : "ضيف للمفضلة";
+      if (label) label.textContent = on ? "في المفضلة" : "أضف للمفضلة";
       var code = b.getAttribute("data-fav");
       b.setAttribute("aria-label", (on ? "شيل " : "ضيف ") + code + (on ? " من المفضلة" : " للمفضلة"));
     });
