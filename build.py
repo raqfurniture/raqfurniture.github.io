@@ -460,7 +460,11 @@ def build_item_page(item, all_items):
     name = item["name_ar"]
     sec = item["section"]
     sec_name = section_name(sec)
+    # لينك القطعة في آخر الرسالة على سطر لوحده — واتساب بيبعت نص بس،
+    # واللينك بيخلّي اللي بيستلم يفتح القطعة على طول.
     wa_text = "السلام عليكم، عايز أعرف تفاصيل القطعة %s — %s" % (code, name)
+    if SITE_URL:
+        wa_text += "\n%s/item/%s/" % (SITE_URL.rstrip("/"), code)
     title = "%s · %s | %s" % (code, name, SITE_NAME)
     desc = "%s — %s. الأسعار بتتحدد على حسب المقاس والخامة والتشطيب، كلّمنا على واتساب." % (name, sec_name)
 
