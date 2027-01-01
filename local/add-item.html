@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة قطعة — أداة محلية</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  .tool{max-width:900px;margin-inline:auto;padding:24px 16px 80px}
+  .tool h1{font-size:26px;color:var(--black);margin-bottom:6px}
+  .tool .lead{font-size:14px;color:#3a3128;line-height:1.9;margin-bottom:20px}
+  .tool-note{background:var(--cream-deep);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:13px;color:#3a3128;line-height:1.85;margin-bottom:22px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--brown);margin-bottom:6px}
+  .field input[type=text],.field input[type=number],.field select,.field textarea{
+    width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-height:44px}
+  .field textarea{min-height:78px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(201,167,94,.55);outline-offset:1px;border-color:var(--gold)}
+  .grid2{display:grid;gap:12px}
+  @media (min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+  .grid3{display:grid;gap:12px}
+  @media (min-width:640px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+  .check{display:flex;align-items:center;gap:9px;font-size:14px;color:#3a3128;margin-block:6px 16px}
+  .check input{width:20px;height:20px;accent-color:#C9A75E}
+  .tool h2{font-size:18px;color:var(--black);margin-block:26px 10px}
+  .out{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);padding:14px}
+  .out pre{direction:ltr;text-align:left;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin:0;color:#20180C}
+  .files{list-style:none;margin:10px 0 0;padding:0}
+  .files li{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-soft);padding:8px 0;font-size:13px}
+  .files a{font-weight:700;color:var(--black);border-bottom:1px solid var(--gold);direction:ltr}
+  .files small{color:var(--brown)}
+  .err{color:#8a2b1e;font-size:13px;margin-top:8px;min-height:18px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+  .steps li{counter-increment:s;position:relative;padding:8px 30px 8px 0;font-size:13.5px;color:#3a3128;line-height:1.8}
+  .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:9px;width:20px;height:20px;border-radius:50%;
+    background:var(--black);color:var(--gold);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .preview img{width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="tool">
+  <h1>إضافة قطعة جديدة</h1>
+  <p class="lead">أداة محلية للمعرض — بتشتغل من الملف ده على الكمبيوتر مباشرة، مفيش سيرفر ومفيش رفع لأي حتة. املأ البيانات، حمّل الصورة بالاسم الصح، وخد الـJSON وحطه في <code>data/products.json</code>.</p>
+
+  <div class="tool-note">الصفحة دي مش جزء من الموقع المنشور. لو فتحتها من داخل مجلد المشروع، الصور بتتحوّل هنا في المتصفح قبل ما تنزل — مفيش حاجة بتترفع على النت.</div>
+
+  <h2>١. بيانات القطعة</h2>
+  <div class="grid2">
+    <div class="field">
+      <label for="section">القسم</label>
+      <select id="section"></select>
+    </div>
+    <div class="field">
+      <label for="code">كود القطعة</label>
+      <input id="code" type="text" dir="ltr" placeholder="BED-010" autocomplete="off">
+      <div class="err" id="code-err"></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="name">الاسم بالعربي</label>
+    <input id="name" type="text" placeholder="غرفة نوم أبيض وذهبي">
+  </div>
+
+  <div class="field">
+    <label for="desc">الوصف (اختياري)</label>
+    <textarea id="desc" placeholder="سطرين عن القطعة والتشطيب"></textarea>
+  </div>
+
+  <div class="field">
+    <label for="materials">الخامات (اختياري — افصل بفاصلة)</label>
+    <input id="materials" type="text" placeholder="خشب زان، قشرة أرو، مفصلات هيدروليك">
+  </div>
+
+  <div class="grid3">
+    <div class="field"><label for="w">العرض (سم)</label><input id="w" type="number" min="1" inputmode="numeric"></div>
+    <div class="field"><label for="d">العمق (سم)</label><input id="d" type="number" min="1" inputmode="numeric"></div>
+    <div class="field"><label for="h">الارتفاع (سم)</label><input id="h" type="number" min="1" inputmode="numeric"></div>
+  </div>
+
+  <div class="grid3">
+    <div class="field"><label for="pieces">عدد القطع</label><input id="pieces" type="number" min="1" inputmode="numeric"></div>
+    <div class="field">
+      <label for="tier">الفئة السعرية</label>
+      <select id="tier"><option value="">— بدون —</option></select>
+    </div>
+    <div class="field">
+      <label for="avail">التوفر</label>
+      <select id="avail"><option value="">— بدون —</option></select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="tags">وسوم (اختياري — افصل بفاصلة)</label>
+    <input id="tags" type="text" placeholder="رمادي، خشب، مودرن">
+  </div>
+
+  <label class="check"><input id="featured" type="checkbox"> تظهر في «مختاراتنا» على الرئيسية</label>
+  <label class="check"><input id="placeholder" type="checkbox"> دي صور تجريبية (placeholder)</label>
+
+  <h2>٢. الصور</h2>
+  <div class="field">
+    <label for="cover">صورة الغلاف</label>
+    <input id="cover" type="file" accept="image/*">
+    <div class="preview" id="cover-preview"></div>
+  </div>
+  <div class="field">
+    <label for="extras">صور إضافية (اختياري)</label>
+    <input id="extras" type="file" accept="image/*" multiple>
+  </div>
+  <ul class="files" id="files"></ul>
+
+  <h2>٣. الـJSON</h2>
+  <div class="out"><pre id="json">— املأ الكود والاسم الأول —</pre></div>
+  <div class="btn-row">
+    <button type="button" class="btn btn--dark btn--sm" id="copy">انسخ الـJSON</button>
+    <button type="button" class="btn btn--ghost btn--sm" id="reset">امسح الفورم</button>
+  </div>
+  <div class="err" id="msg"></div>
+
+  <h2>٤. بعد كده</h2>
+  <ol class="steps">
+    <li>نزّل صورة الغلاف بالاسم اللي ظاهر فوق، وحطها في <code>assets/images/&lt;القسم&gt;/</code>.</li>
+    <li>افتح <code>data/products.json</code>، وحط الـJSON في آخر القائمة قبل القوس <code>]</code>، وحط فاصلة بين القطعة واللي قبلها.</li>
+    <li>شغّل <code>python3 build.py</code> — الصفحة بتتولد لوحدها.</li>
+    <li>افتح الموقع محليًا وشوف القطعة قبل أي نشر.</li>
+  </ol>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"sections": [{"slug": "bedrooms", "name": "غرف نوم", "prefix": "BED"}, {"slug": "kids", "name": "غرف أطفال", "prefix": "KID"}, {"slug": "antres", "name": "أنتريهات", "prefix": "ANT"}, {"slug": "corner", "name": "ركنة", "prefix": "RKN"}, {"slug": "dining", "name": "سفرة كاملة", "prefix": "DIN"}, {"slug": "niches", "name": "نيش", "prefix": "NSH"}], "tiers": {"economy": "اقتصادي", "mid": "متوسط", "luxury": "فاخر"}, "avail": {"in_stock": "متوفر", "made_to_order": "صناعة حسب الطلب", "sold": "اتباعت"}, "codes": ["BED-001", "BED-002", "BED-003", "BED-004", "BED-005", "BED-006", "BED-007", "BED-008", "BED-009"]};
+
+  var $ = function (id) { return document.getElementById(id); };
+  var secSel = $("section"), codeIn = $("code"), nameIn = $("name");
+  var filesList = $("files"), jsonOut = $("json"), msg = $("msg"), codeErr = $("code-err");
+
+  DATA.sections.forEach(function (s) {
+    var o = document.createElement("option");
+    o.value = s.slug; o.textContent = s.name;
+    o.setAttribute("data-prefix", s.prefix);
+    secSel.appendChild(o);
+  });
+  Object.keys(DATA.tiers).forEach(function (k) {
+    var o = document.createElement("option"); o.value = k; o.textContent = DATA.tiers[k]; $("tier").appendChild(o);
+  });
+  Object.keys(DATA.avail).forEach(function (k) {
+    var o = document.createElement("option"); o.value = k; o.textContent = DATA.avail[k]; $("avail").appendChild(o);
+  });
+
+  function nextCode() {
+    var opt = secSel.options[secSel.selectedIndex];
+    var prefix = opt ? opt.getAttribute("data-prefix") : "BED";
+    var max = 0;
+    DATA.codes.forEach(function (c) {
+      var m = /^([A-Z]{3})-(\d{3})$/.exec(c);
+      if (m && m[1] === prefix) max = Math.max(max, parseInt(m[2], 10));
+    });
+    return prefix + "-" + ("00" + (max + 1)).slice(-3);
+  }
+
+  function refreshCode() {
+    var v = (codeIn.value || "").trim().toUpperCase();
+    codeIn.value = v;
+    if (!v) { codeErr.textContent = ""; return true; }
+    if (!/^[A-Z]{3}-\d{3}$/.test(v)) { codeErr.textContent = "الكود بالشكل ده: BED-010"; return false; }
+    if (DATA.codes.indexOf(v) !== -1) { codeErr.textContent = "الكود ده مستخدم بالفعل"; return false; }
+    codeErr.textContent = "";
+    return true;
+  }
+
+  secSel.addEventListener("change", function () {
+    codeIn.value = nextCode();
+    refreshCode(); render();
+  });
+  codeIn.addEventListener("input", function () { refreshCode(); render(); });
+
+  /* ---- تحويل الصور: قص 4:3 وعرض 1200 ---- */
+  function processFile(file, filename, cb) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var W = 1200, H = 900;
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d");
+      var sr = img.width / img.height, tr = W / H, sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (sr > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; }
+      else { sh = img.width / tr; sy = (img.height - sh) / 2; }
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      cv.toBlob(function (blob) {
+        URL.revokeObjectURL(url);
+        cb(blob, filename, cv.toDataURL("image/jpeg", 0.5));
+      }, "image/jpeg", 0.82);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); cb(null, filename, ""); };
+    img.src = url;
+  }
+
+  var made = [];
+
+  function addRow(blob, filename, thumb) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.textContent = filename;
+    var info = document.createElement("small");
+    info.textContent = Math.round(blob.size / 1024) + " كيلو — اضغط للتحميل";
+    li.appendChild(a); li.appendChild(info);
+    filesList.appendChild(li);
+    made.push(filename);
+  }
+
+  $("cover").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    filesList.innerHTML = ""; made = [];
+    $("cover-preview").innerHTML = "";
+    if (!f) { render(); return; }
+    var code = (codeIn.value || "").trim().toUpperCase();
+    if (!refreshCode() || !code) { msg.textContent = "اكتب الكود الصح الأول عشان اسم الصورة."; this.value = ""; return; }
+    processFile(f, code + "-cover.jpg", function (blob, filename, thumb) {
+      if (!blob) { msg.textContent = "الصورة مش مقروءة، جرّب صورة تانية."; return; }
+      addRow(blob, filename, thumb);
+      var im = document.createElement("img"); im.src = thumb; im.alt = filename;
+      $("cover-preview").appendChild(im);
+      render();
+    });
+  });
+
+  $("extras").addEventListener("change", function () {
+    var fs = this.files || [];
+    var code = (codeIn.value || "").trim().toUpperCase();
+    if (!code) { msg.textContent = "اكتب الكود الأول."; return; }
+    var base = made.length ? made.length : 1;
+    Array.prototype.forEach.call(fs, function (f, i) {
+      var n = base + i + 1;
+      var filename = code + "-" + ("0" + n).slice(-2) + ".jpg";
+      processFile(f, filename, function (blob, fn) {
+        if (blob) { addRow(blob, fn, ""); render(); }
+      });
+    });
+  });
+
+  function render() {
+    var code = (codeIn.value || "").trim().toUpperCase();
+    var name = (nameIn.value || "").trim();
+    if (!code || !name) { jsonOut.textContent = "— املأ الكود والاسم الأول —"; return; }
+    var dims = {
+      width_cm: $("w").value ? Number($("w").value) : null,
+      depth_cm: $("d").value ? Number($("d").value) : null,
+      height_cm: $("h").value ? Number($("h").value) : null
+    };
+    var imgs = made.length ? made.slice() : [code + "-cover.jpg"];
+    var item = {
+      code: code,
+      section: secSel.value,
+      name_ar: name,
+      name_en: null,
+      tier: $("tier").value || null,
+      availability: $("avail").value || null,
+      materials: $("materials").value ? $("materials").value.split(/[،,]/).map(function (x) { return x.trim(); }).filter(Boolean) : [],
+      dimensions: dims,
+      pieces: $("pieces").value ? Number($("pieces").value) : null,
+      description_ar: $("desc").value ? $("desc").value.trim() : null,
+      images: imgs,
+      featured: $("featured").checked,
+      date_added: new Date().toISOString().slice(0, 10),
+      tags: $("tags").value ? $("tags").value.split(/[،,]/).map(function (x) { return x.trim(); }).filter(Boolean) : [],
+      placeholder: $("placeholder").checked
+    };
+    jsonOut.textContent = JSON.stringify(item, null, 2);
+  }
+
+  ["name", "desc", "materials", "w", "d", "h", "pieces", "tier", "avail", "tags", "featured", "placeholder"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  $("copy").addEventListener("click", function () {
+    var txt = jsonOut.textContent;
+    var done = function () { msg.textContent = "اتنسخ. الصقه في data/products.json."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { msg.textContent = "النسخ التلقائي مش متاح — حدّد النص وانسخه بإيدك."; });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(jsonOut);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      msg.textContent = "النص متحدد — اضغط Ctrl+C.";
+    }
+  });
+
+  $("reset").addEventListener("click", function () {
+    ["code", "name", "desc", "materials", "w", "d", "h", "pieces", "tags"].forEach(function (id) { $(id).value = ""; });
+    $("tier").value = ""; $("avail").value = "";
+    $("featured").checked = false; $("placeholder").checked = false;
+    $("cover").value = ""; $("extras").value = "";
+    filesList.innerHTML = ""; $("cover-preview").innerHTML = ""; made = []; msg.textContent = "";
+    codeIn.value = nextCode(); refreshCode(); render();
+  });
+
+  codeIn.value = nextCode();
+  refreshCode();
+  render();
+})();
+</script>
+</body>
+</html>

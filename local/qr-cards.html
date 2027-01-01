@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كروت QR — RAQ Furniture</title>
+<style>
+  :root{--ink:#0E0D0B;--gold:#C9A75E;--cream:#F2E9D6;--brown:#6B4A28;--line:#D8C7A5}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px;background:#fff;color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  h1{font-size:22px;margin:0 0 6px}
+  .lead{font-size:13px;color:var(--brown);margin:0 0 18px;line-height:1.8}
+  .qr-warn{font-size:12.5px;background:#FBF3E3;border:1px dashed var(--line);border-radius:6px;padding:10px 12px;margin:0 0 18px;color:#5a4630}
+  .qr-warn code{direction:ltr;unicode-bidi:isolate}
+  .qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .qr-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px;break-inside:avoid}
+  .qr-card img{width:110px;height:110px;flex:0 0 auto}
+  .qr-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .qr-meta strong{font-size:15px;letter-spacing:.06em;direction:ltr;text-align:right}
+  .qr-meta span{font-size:13px;color:#3a3128}
+  .qr-meta small{font-size:10.5px;color:var(--brown);direction:ltr;text-align:right;word-break:break-all}
+  .print-btn{position:fixed;inset-block-start:16px;inset-inline-end:16px;background:var(--ink);color:var(--gold);
+    border:0;border-radius:999px;padding:11px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  @media print{
+    .print-btn,.lead,.qr-warn{display:none}
+    body{padding:0}
+    .qr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8mm}
+    .qr-card{border:1px solid #999}
+  }
+</style>
+</head>
+<body>
+<button class="print-btn" type="button" onclick="window.print()">اطبع الكروت</button>
+<h1>كروت QR للقطع</h1>
+<p class="lead">كارت لكل قطعة: الكود، الاسم، والرابط. اطبعهم والصقهم على القطعة في المعرض — الزائر يمسح الكود يفتح صفحة القطعة على الموقع.</p>
+
+<div class="qr-grid">
+      <article class="qr-card">
+        <img src="qr/BED-001.svg" alt="QR BED-001" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-001</strong>
+          <span>غرفة نوم أسود ورمادي</span>
+          <small>https://raqfurniture.github.io/item/BED-001/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-002.svg" alt="QR BED-002" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-002</strong>
+          <span>غرفة نوم رمادي وجوزي</span>
+          <small>https://raqfurniture.github.io/item/BED-002/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-003.svg" alt="QR BED-003" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-003</strong>
+          <span>غرفة نوم رمادي وخشب</span>
+          <small>https://raqfurniture.github.io/item/BED-003/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-004.svg" alt="QR BED-004" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-004</strong>
+          <span>غرفة نوم بني وأسود</span>
+          <small>https://raqfurniture.github.io/item/BED-004/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-005.svg" alt="QR BED-005" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-005</strong>
+          <span>غرفة نوم كريمي وبيج</span>
+          <small>https://raqfurniture.github.io/item/BED-005/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-006.svg" alt="QR BED-006" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-006</strong>
+          <span>غرفة نوم جوزي وكريمي</span>
+          <small>https://raqfurniture.github.io/item/BED-006/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-007.svg" alt="QR BED-007" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-007</strong>
+          <span>غرفة نوم خشب وأبيض</span>
+          <small>https://raqfurniture.github.io/item/BED-007/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-008.svg" alt="QR BED-008" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-008</strong>
+          <span>غرفة نوم بني غامق وكريمي</span>
+          <small>https://raqfurniture.github.io/item/BED-008/</small>
+        </div>
+      </article>
+      <article class="qr-card">
+        <img src="qr/BED-009.svg" alt="QR BED-009" width="220" height="220">
+        <div class="qr-meta">
+          <strong>BED-009</strong>
+          <span>غرفة نوم أبيض وجوزي</span>
+          <small>https://raqfurniture.github.io/item/BED-009/</small>
+        </div>
+      </article>
+</div>
+</body>
+</html>

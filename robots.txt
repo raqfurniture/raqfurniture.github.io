@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raqfurniture.github.io/sitemap.xml

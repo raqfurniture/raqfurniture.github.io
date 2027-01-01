@@ -1,0 +1,4 @@
+# مخرجات نسخة النشر (بيتبني في GitHub Actions)
+_site/
+__pycache__/
+*.pyc
