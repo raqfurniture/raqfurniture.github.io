@@ -102,7 +102,7 @@
     if (empty) empty.hidden = shown !== 0;
     var count = document.querySelector("[data-fav-total]");
     if (count) {
-      count.textContent = shown === 0 ? "مفيش قطع محفوظة" : shown + " قطعة في المفضلة";
+      count.textContent = shown === 0 ? "مفيش قطع محفوظة" : piecesCount(shown) + " في المفضلة";
       count.hidden = false;
     }
     var clear = document.querySelector("[data-fav-clear]");
@@ -291,7 +291,15 @@
   var filterRoot = document.querySelector("[data-filters]");
   var cards = Array.prototype.slice.call(document.querySelectorAll("[data-card]"));
   var searchInput = document.querySelector("[data-search]");
-  var countEl = document.querySelector("[data-count]");
+  function piecesCount(n) {
+  if (!n) return "مفيش قطع";
+  if (n === 1) return "قطعة واحدة";
+  if (n === 2) return "قطعتين";
+  if (n <= 10) return n + " قطع";
+  return n + " قطعة";
+}
+
+var countEl = document.querySelector("[data-count]");
   var emptyEl = document.querySelector("[data-empty]");
   var resetEl = document.querySelector("[data-reset]");
   var total = cards.length;
@@ -330,7 +338,7 @@
       });
 
       if (countEl) {
-        countEl.textContent = shown === total ? total + " قطعة" : "بيظهر " + shown + " من " + total;
+        countEl.textContent = shown === total ? piecesCount(total) : "بيظهر " + shown + " من " + total;
       }
       if (emptyEl) emptyEl.hidden = shown !== 0;
       if (resetEl) {

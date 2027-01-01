@@ -166,6 +166,19 @@ def wa_link(text):
     return "https://wa.me/%s?text=%s" % (WA_NUMBER, quote(text, safe=""))
 
 
+def pieces_count(n):
+    """عدد القطع بالعربي: من ٣ لـ١٠ جمع، وأكتر من كده مفرد."""
+    if n == 0:
+        return "مفيش قطع"
+    if n == 1:
+        return "قطعة واحدة"
+    if n == 2:
+        return "قطعتين"
+    if 3 <= n <= 10:
+        return "%d قطع" % n
+    return "%d قطعة" % n
+
+
 def section_name(slug):
     return SECTION_BY_SLUG.get(slug, {}).get("name", slug)
 
@@ -559,7 +572,7 @@ def build_item_page(item, all_items):
             {WA_ICON}
             اسأل عن السعر
           </a>
-          <a class="btn btn--ghost" href="{root}section/{sec}/index.html">شوف باقي {esc(sec_name)}</a>
+          <a class="btn btn--ghost" href="{root}section/{sec}/index.html">شوف كل القطع في القسم ده</a>
         </div>
 
         <div class="size-ask">
@@ -567,7 +580,7 @@ def build_item_page(item, all_items):
           <form data-size-form data-wa-number="{WA_NUMBER}" data-msg="{esc(wa_text)}">
             <label class="visually-hidden" for="size-{code}">المقاس المطلوب بالسنتيمتر</label>
             <input id="size-{code}" name="size" type="text" inputmode="text" autocomplete="off"
-                   placeholder="المقاس اللي محتاجه بالسنتيمتر — مثال ٢٠٠×١٦٠×٧٥">
+                   placeholder="المقاس اللي محتاجه بالسنتيمتر — مثال 200×160×75">
             <button type="submit" class="btn btn--dark btn--sm">اطلب مقاس مخصوص</button>
           </form>
           <p class="size-hint">اكتب المقاس، والرسالة بتوصل للمعرض بالكود واسم القطعة والمقاس اللي كتبته.</p>
@@ -651,7 +664,7 @@ def build_section_page(section, items):
     </div>
 
     <div class="results-bar">
-      <p class="filters-count" data-count>{len(own)} قطعة</p>
+      <p class="filters-count" data-count>{pieces_count(len(own))}</p>
       <button type="button" class="link-reset" data-reset hidden>مسح الفلتر</button>
     </div>"""
     else:
@@ -1091,19 +1104,19 @@ def build_visit():
       <script type="application/json" data-visit-config>{cfg_json}</script>
 
       <div class="visit-step">
-        <p class="visit-label">١. اختار اليوم</p>
+        <p class="visit-label">1. اختار اليوم</p>
         <div class="chips" data-visit-days></div>
       </div>
 
       <div class="visit-step">
-        <p class="visit-label">٢. اختار الميعاد</p>
+        <p class="visit-label">2. اختار الميعاد</p>
         <div class="chips" data-visit-slots>
           {''.join('<button type="button" class="chip" data-slot="%s">%s</button>' % (esc(s), esc(s)) for s in slots)}
         </div>
       </div>
 
       <div class="visit-summary" data-visit-summary hidden>
-        <p class="visit-label">٣. ابعت الميعاد</p>
+        <p class="visit-label">3. ابعت الميعاد</p>
         <p class="visit-picked" data-visit-picked></p>
         <a class="btn btn--wa" data-visit-send href="{wa_visit}">{WA_ICON} ابعت الميعاد على واتساب</a>
         <button type="button" class="link-reset" data-visit-reset>اختار من الأول</button>
@@ -1259,7 +1272,7 @@ ADD_ITEM_HTML = r"""<!doctype html>
 
   <div class="tool-note">الصفحة دي مش جزء من الموقع المنشور. لو فتحتها من داخل مجلد المشروع، الصور بتتحوّل هنا في المتصفح قبل ما تنزل — مفيش حاجة بتترفع على النت.</div>
 
-  <h2>١. بيانات القطعة</h2>
+  <h2>1. بيانات القطعة</h2>
   <div class="grid2">
     <div class="field">
       <label for="section">القسم</label>
@@ -1313,7 +1326,7 @@ ADD_ITEM_HTML = r"""<!doctype html>
   <label class="check"><input id="featured" type="checkbox"> تظهر في «اختياراتنا» على الرئيسية</label>
   <label class="check"><input id="placeholder" type="checkbox"> دي صور تجريبية (placeholder)</label>
 
-  <h2>٢. الصور</h2>
+  <h2>2. الصور</h2>
   <div class="field">
     <label for="cover">صورة الغلاف</label>
     <input id="cover" type="file" accept="image/*">
@@ -1325,7 +1338,7 @@ ADD_ITEM_HTML = r"""<!doctype html>
   </div>
   <ul class="files" id="files"></ul>
 
-  <h2>٣. الـJSON</h2>
+  <h2>3. الـJSON</h2>
   <div class="out"><pre id="json">— املأ الكود والاسم الأول —</pre></div>
   <div class="btn-row">
     <button type="button" class="btn btn--dark btn--sm" id="copy">انسخ الـJSON</button>
@@ -1333,7 +1346,7 @@ ADD_ITEM_HTML = r"""<!doctype html>
   </div>
   <div class="err" id="msg"></div>
 
-  <h2>٤. بعد كده</h2>
+  <h2>4. بعد كده</h2>
   <ol class="steps">
     <li>نزّل صورة الغلاف بالاسم اللي ظاهر فوق، وحطها في <code>assets/images/&lt;القسم&gt;/</code>.</li>
     <li>افتح <code>data/products.json</code>، وحط الـJSON في آخر القائمة قبل القوس <code>]</code>، وحط فاصلة بين القطعة واللي قبلها.</li>
@@ -1932,7 +1945,7 @@ def build_catalog(items):
     </div>
 
     <div class="results-bar">
-      <p class="filters-count" data-count>{total} قطعة</p>
+      <p class="filters-count" data-count>{pieces_count(total)}</p>
       <button type="button" class="link-reset" data-reset hidden>مسح الفلتر</button>
     </div>
 
