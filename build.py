@@ -8,7 +8,7 @@ build.py — مولّد صفحات موقع RAQ Furniture
   • صفحة لكل قطعة  →  item/<CODE>/index.html
   • sitemap.xml
   • robots.txt
-وكمان بيحدّث بلوكات «مختارات» و«أحدث الإضافات» جوه index.html بين الماركرز:
+وكمان بيحدّث بلوكات «اختياراتنا» و«أحدث الإضافات» جوه index.html بين الماركرز:
   <!-- AUTO:featured --> ... <!-- /AUTO:featured -->
   <!-- AUTO:latest -->   ... <!-- /AUTO:latest -->
 
@@ -907,7 +907,7 @@ def main(argv=None):
         print("  •", m)
     print("  • sitemap.xml (%d رابط)" % count)
     print("  • robots.txt")
-    print("  • index.html — مختارات: %s | أحدث: %s" % (", ".join(featured), ", ".join(latest)))
+    print("  • index.html — اختياراتنا: %s | أحدث: %s" % (", ".join(featured), ", ".join(latest)))
     if PUBLISH:
         print("  • فحص النشر: مفيش أي صورة تجربة في _site ✔")
 
@@ -1310,7 +1310,7 @@ ADD_ITEM_HTML = r"""<!doctype html>
     <input id="tags" type="text" placeholder="رمادي، خشب، مودرن">
   </div>
 
-  <label class="check"><input id="featured" type="checkbox"> تظهر في «مختاراتنا» على الرئيسية</label>
+  <label class="check"><input id="featured" type="checkbox"> تظهر في «اختياراتنا» على الرئيسية</label>
   <label class="check"><input id="placeholder" type="checkbox"> دي صور تجريبية (placeholder)</label>
 
   <h2>٢. الصور</h2>
@@ -1865,8 +1865,8 @@ def featured_group(items, total):
     n = len([i for i in items if i.get("featured")])
     if not n or n == total:
         return ""
-    cs = [chip("الكل", "", total, True), chip("مختاراتنا", "1", n)]
-    return ('<div class="filter-group"><span class="filter-label">مختارات</span>'
+    cs = [chip("الكل", "", total, True), chip("اختياراتنا", "1", n)]
+    return ('<div class="filter-group"><span class="filter-label">المعروض</span>'
             '<div class="chips" data-filter-group="featured">%s</div></div>' % "".join(cs))
 
 
