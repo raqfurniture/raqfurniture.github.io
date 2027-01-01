@@ -130,15 +130,15 @@ def render_social(style="row"):
 
 SECTIONS = [
     {"slug": "bedrooms", "name": "غرف نوم", "prefix": "BED",
-     "blurb": "غرف نوم كاملة بتتصنّع بمقاس مساحة الغرفة، والدولاب والتسريحة بيتظبطوا على نفس الخط."},
+     "blurb": "غرف نوم كاملة بتتعمل بمقاس مساحة الغرفة، والدولاب والتسريحة بيتظبطوا على نفس الطراز."},
     {"slug": "kids", "name": "غرف أطفال", "prefix": "KID",
      "blurb": "غرف أطفال بمقاسات عملية وتشطيبات تتحمل الاستخدام اليومي."},
     {"slug": "antres", "name": "أنتريهات", "prefix": "ANT",
      "blurb": "أنتريهات استقبال بمقاسات تناسب مساحة الصالة وعدد الأفراد."},
     {"slug": "corner", "name": "ركنة", "prefix": "RKN",
-     "blurb": "ركن بزوايا بتتظبط على شكل المكان، وتنجيد بيتنفّذ عندنا."},
+     "blurb": "ركن بزوايا بيتظبط على شكل المكان، وتنجيد بيتنفّذ عندنا."},
     {"slug": "dining", "name": "سفرة كاملة", "prefix": "DIN",
-     "blurb": "سفر كاملة بعدد كراسي ومقاس بيتحددوا على حسب مساحة السفرة."},
+     "blurb": "سفرة كاملة بعدد كراسي ومقاس بيتحددوا على حسب مساحة السفرة."},
     {"slug": "niches", "name": "نيش", "prefix": "NSH",
      "blurb": "نيش ووحدات عرض بتتعمل بمقاس الحائط، وبتتظبط على الارتفاع المطلوب."},
 ]
@@ -292,7 +292,7 @@ def render_card(item, root):
     tier = TIER_LABEL.get(item.get("tier") or "")
     foot = ('<span class="card-tier">%s</span>' % esc(tier)) if tier else "<span></span>"
     fav = ('<button type="button" class="fav" data-fav="%s" aria-pressed="false" '
-           'aria-label="ضيف %s للمفضلة" title="ضيف للمفضلة">%s</button>' % (esc(code), esc(code), HEART_ICON))
+           'aria-label="أضف %s للمفضلة" title="أضف للمفضلة">%s</button>' % (esc(code), esc(code), HEART_ICON))
     return f"""<article class="card" data-card data-code="{esc(code)}" data-name="{esc(name)}" data-section="{esc(item['section'])}" data-tier="{esc(item.get('tier') or '')}" data-availability="{esc(item.get('availability') or '')}" data-featured="{1 if item.get('featured') else ''}" data-search-text="{esc(search_text(item))}">
           <a class="card-media" href="{url}" aria-label="{esc(code)}">
             <span class="card-code">{esc(code)}</span>
@@ -547,7 +547,7 @@ def build_item_page(item, all_items):
         <h1 class="item-title">{esc(name)}</h1>
         <p class="item-section">{esc(sec_name)}</p>
         <button type="button" class="fav fav--wide" data-fav="{esc(code)}" aria-pressed="false" aria-label="ضيف {esc(name)} للمفضلة">
-          {HEART_ICON}<span data-fav-label>ضيف للمفضلة</span>
+          {HEART_ICON}<span data-fav-label>أضف للمفضلة</span>
         </button>
         {desc_html}
         {specs}
@@ -931,7 +931,7 @@ def build_about():
       <span class="kicker">RAQ</span>
       <h1>عن المعرض</h1>
       <p>{SITE_NAME} معرض أثاث منزلي وورشة تصنيع خاصة في قنا، بإدارة رجب عبد القادر.
-      بنصنّع ونعرض غرف نوم، غرف أطفال، أنتريهات، ركن، سفر ونيش — والقطعة بتتعمل على مقاس المكان اللي هتحلّ فيه.</p>
+      بنصنّع ونعرض غرف نوم، غرف أطفال، أنتريهات، ركن، سفرة كاملة ونيش — والقطعة بتتعمل على مقاس المكان اللي هتتحط فيه.</p>
     </div>
 
     <div class="about-grid">
@@ -1117,15 +1117,15 @@ def build_visit():
       <div class="head">
         <div>
           <span class="kicker">قبل ما تيجي</span>
-          <h2>المعرض في قنا — عمر افندي</h2>
+          <h2>العنوان والمواعيد</h2>
         </div>
         <span class="rule"></span>
       </div>
       <ul class="tips">
         <li>المعرض في قنا — عمر افندي، خلف مدرسة أبو الحسن.</li>
-        <li>مواعيد الفتح لسه بتتأكد من المعرض، فالميعاد اللي بتختاره بيتأكد على واتساب قبل الزيارة.</li>
+        <li>مواعيد الزيارة لسه بتتأكد من المعرض، فالميعاد اللي بتختاره بيتأكد على واتساب قبل الزيارة.</li>
         <li>لو عندك مقاس الغرفة، هاته معاك — بنظبط عليه على طول.</li>
-        <li>تصوير الغرفة أو الغرفة الفاضية بيساعدنا نقترح عليك التوزيع.</li>
+        <li>تصوير الغرفة فاضية بيساعدنا نقترح عليك التوزيع.</li>
       </ul>
       <div class="contact-actions mt-24">
         <a class="btn btn--dark" href="tel:+{WA_NUMBER}">اتصل على 01034457774</a>
@@ -1182,7 +1182,7 @@ def build_faq():
     <div class="page-head">
       <span class="kicker">قبل ما تسأل</span>
       <h1>أسئلة شائعة</h1>
-      <p>أكتر حاجات بتتسأل عن المعرض والتصنيع. اللي إجابته مش جاهزة بنقول عليه بصراحة.</p>
+      <p>أكتر حاجات بتتسأل عن المعرض والتصنيع.</p>
     </div>
 
     {top_note}
@@ -1203,7 +1203,7 @@ def build_faq():
     out_dir = os.path.join(OUT, "faq")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(page("أسئلة شائعة | %s" % SITE_NAME,
+        fh.write(page("أسئلة شائعة | %s — قنا" % SITE_NAME,
                       "أسئلة شائعة عن RAQ Furniture: السعر، المقاسات، زيارة المعرض، والأقسام.",
                       root, body, canonical_path="/faq/"))
     return "faq/index.html", pending
@@ -1558,7 +1558,7 @@ def build_favorites(items):
     <div class="page-head">
       <span class="kicker">محفوظة على جهازك</span>
       <h1>المفضلة</h1>
-      <p>القطع اللي علّمت عليها بقلب بتتحفظ على جهازك انت بس — مفيش حساب ومفيش تسجيل، ولو مسحت بيانات المتصفح بتتمسح معاها.</p>
+      <p>القطع اللي علّمت عليها بقلب بتتحفظ على جهازك إنت بس — مفيش حساب ومفيش تسجيل، ولو مسحت بيانات المتصفح بتتمسح معاها.</p>
     </div>
 
     <div class="results-bar">
@@ -1586,7 +1586,7 @@ def build_favorites(items):
     out_dir = os.path.join(OUT, "favorites")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(page("المفضلة | %s" % SITE_NAME,
+        fh.write(page("المفضلة | %s — قنا" % SITE_NAME,
                       "القطع اللي علّمت عليها في معرض RAQ Furniture، محفوظة على جهازك.",
                       root, body, canonical_path="/favorites/"))
     return "favorites/index.html"
@@ -1769,7 +1769,7 @@ def build_contact():
       <li><span>واتساب / أساسي</span><a class="phones" href="{wa_visit}">01034457774</a></li>
       <li><span>رقم إضافي</span><a class="phones" href="tel:+201004527170">01004527170</a></li>
       <li><span>المنطقة</span><strong>قنا، مصر</strong></li>
-      <li><span>العنوان</span><strong>عمر افندي، خلف مدرسة أبو الحسن — قنا</strong></li>
+      <li><span>العنوان</span><strong>قنا — عمر افندي، خلف مدرسة أبو الحسن</strong></li>
       <li><span>مواعيد الزيارة</span><a href="{wa_ask}">لسه بتتأكد — اسأل على واتساب</a></li>
       <li><span>الأسعار</span><strong>بتتحدد على حسب المقاس والخامة والتشطيب</strong></li>
     </ul>
@@ -1783,7 +1783,7 @@ def build_contact():
         <span class="rule"></span>
       </div>
       {render_social("cards")}
-      <p class="social-note">الصفحات لسه بتتجهّز — اللينكات دي هي اللي هتشتغل أول ما تتنشر.</p>
+      <p class="social-note">صفحات السوشيال لسه بتتجهّز — اللينكات دي هتشتغل أول ما الصفحات تتنشر.</p>
     </section>
 
     <section class="section section--tight">
@@ -1839,7 +1839,7 @@ def build_404():
 
 {render_footer(root)}"""
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as fh:
-        fh.write(page("الصفحة مش موجودة | %s" % SITE_NAME,
+        fh.write(page("الصفحة مش موجودة | %s — قنا" % SITE_NAME,
                       "الصفحة المطلوبة مش موجودة على موقع RAQ Furniture.",
                       root, body, canonical_path="/404.html"))
     return "404.html"
